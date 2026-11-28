@@ -127,7 +127,6 @@ body {
 .snb-auth-screen {
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
   background-color: var(--snb-background);
 }
 
@@ -189,13 +188,15 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Reserve space for the fixed customer navigation on small screens. */
-.mobile-content-padding {
-  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+.snb-footer {
+  border-color: var(--snb-border);
+  color: var(--snb-accent);
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
 
-@media (min-width: 768px) {
-  .mobile-content-padding {
-    padding-bottom: 1.5rem;
+/* Keep the footer link above the fixed navigation and the device safe area. */
+@media (max-width: 767px) {
+  .snb-app:has(.snb-mobile-nav) > .snb-footer {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
 }

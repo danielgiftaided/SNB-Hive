@@ -644,7 +644,7 @@ function AuthScreen({ onAuth }) {
   }
 
   return (
-    <div className="snb-auth-screen min-h-screen w-full flex flex-col items-center justify-center px-4 py-10">
+    <div className="snb-auth-screen flex flex-1 w-full flex-col items-center justify-center px-4 py-10">
       <div className="snb-auth-content w-full max-w-sm">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center px-6 py-4 mb-3">
@@ -2498,12 +2498,12 @@ function AccountPage({ currentUser, onUpdate }) {
 
 function PolicyPage({ title, children }) {
   return (
-    <div className="snb-page min-h-screen" style={{backgroundColor:BG}}>
+    <div className="snb-page flex-1" style={{backgroundColor:BG}}>
       <div className="max-w-2xl mx-auto px-4 py-10">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center rounded-2xl px-5 py-3" style={{ backgroundColor:BG }}>
+          <a href="/" aria-label="SNB Hive booking app" className="inline-flex items-center justify-center rounded-2xl px-5 py-3" style={{ backgroundColor:BG }}>
             <img className="snb-logo" src={LOGO} alt="SNB Hive" style={{ height:"88px" }} onError={e => { e.target.style.display = "none"; }}/>
-          </div>
+          </a>
         </div>
         <div className="bg-white rounded-2xl border border-stone-200 p-8 shadow-sm">
           <h1 className="ff-display text-2xl font-semibold mb-6" style={{color:INK}}>{title}</h1>
@@ -3219,7 +3219,7 @@ function AdminPage() {
 
   // ── Login screen ───────────────────────────────────────────────────
   if (!unlocked) return (
-    <div className="snb-page min-h-screen flex flex-col items-center justify-center px-4"
+    <div className="snb-page flex flex-1 flex-col items-center justify-center px-4"
          style={{ backgroundColor: BG }}>
       <div className="w-full max-w-xs">
         <div className="text-center mb-8">
@@ -3314,7 +3314,7 @@ function AdminPage() {
   const retreatCount = active.filter(b => b.type === "retreat").length;
 
   return (
-    <div className="snb-page min-h-screen" style={{ backgroundColor: BG }}>
+    <div className="snb-page flex-1" style={{ backgroundColor: BG }}>
 
       {/* Header */}
       <div style={{ backgroundColor: TEAL }}>
@@ -3651,11 +3651,23 @@ function AdminPage() {
 // /       → BookingApp (public-facing booking site)
 export default function App() {
   const path = window.location.pathname;
-  if (path.startsWith("/payment-complete")) return <PaymentCompletePage/>;
-  if (path.startsWith("/admin"))   return <AdminPage/>;
-  if (path.startsWith("/privacy")) return <PrivacyPage/>;
-  if (path.startsWith("/terms"))   return <TermsPage/>;
-  return <BookingApp/>;
+  const isTermsPage = path.startsWith("/terms");
+  let page = <BookingApp/>;
+  if (path.startsWith("/payment-complete")) page = <PaymentCompletePage/>;
+  else if (path.startsWith("/admin")) page = <AdminPage/>;
+  else if (path.startsWith("/privacy")) page = <PrivacyPage/>;
+  else if (isTermsPage) page = <TermsPage/>;
+
+  return (
+    <div className="snb-app flex min-h-svh flex-col">
+      {page}
+      <footer className="snb-footer border-t px-4 py-4 text-center text-sm">
+        <a href="/terms" aria-current={isTermsPage ? "page" : undefined} className="font-medium underline underline-offset-4">
+          Terms and Conditions
+        </a>
+      </footer>
+    </div>
+  );
 }
 
 function PaymentCompletePage() {
@@ -3682,7 +3694,7 @@ function PaymentCompletePage() {
     return () => { active = false; clearTimeout(timer); };
   }, [bookingId, retry]);
   return (
-    <div className="snb-page min-h-screen flex items-center justify-center p-5" style={{ backgroundColor:BG }}>
+    <div className="snb-page flex flex-1 items-center justify-center p-5" style={{ backgroundColor:BG }}>
       <div className="ff-body bg-white rounded-3xl border border-stone-200 shadow-sm max-w-md w-full p-7 text-center">
         <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto" style={{ backgroundColor:"#E9F1EC" }}>
           {phase === "checking" ? <Loader2 size={27} className="animate-spin" style={{ color:TEAL }}/> : <Check size={27} style={{ color:TEAL }}/>}
@@ -3924,7 +3936,7 @@ function BookingApp() {
 
   // Loading spinner while checking session
   if (authLoading) return (
-    <div className="snb-page min-h-screen flex items-center justify-center" style={{ backgroundColor:BG }}>
+    <div className="snb-page flex flex-1 items-center justify-center" style={{ backgroundColor:BG }}>
       <Loader2 className="animate-spin text-stone-400"/>
     </div>
   );
@@ -3933,7 +3945,7 @@ function BookingApp() {
   if (!currentUser) return <AuthScreen onAuth={s => setCurrentUser(s)}/>;
 
   return (
-    <div className="snb-page min-h-screen w-full" style={{ backgroundColor:BG }}>
+    <div className="snb-page flex-1 w-full" style={{ backgroundColor:BG }}>
 
       <header className="snb-header mobile-safe-top sticky top-0 z-30">
         <div className="max-w-3xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
@@ -3961,7 +3973,7 @@ function BookingApp() {
 
 
 
-      <main className="mobile-content-padding max-w-3xl mx-auto px-4 py-6">
+      <main className="max-w-3xl mx-auto px-4 py-6">
         <BookingLoadNotice error={loadError} onRetry={reloadBookings}/>
         {loading
           ? <div className="flex justify-center py-20"><Loader2 className="animate-spin text-stone-400"/></div>

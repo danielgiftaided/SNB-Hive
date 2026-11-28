@@ -97,7 +97,7 @@ with sync_playwright() as p:
         popup = page.get_by_role('dialog', name='Cancellation Policy', exact=True)
         popup.wait_for()
         assert not rows and not checkouts and not emails
-        assert '24 hours before your class' in popup.inner_text()
+        assert '12 hours before your class' in popup.inner_text()
         assert popup.evaluate('(el) => el.matches(":modal")')
         assert popup.evaluate('(el) => el.contains(document.activeElement)')
         popup.screenshot(path=f'/tmp/snb-checkout-policy-{width}.png')
