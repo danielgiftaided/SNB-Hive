@@ -3,16 +3,12 @@ export default function TermsContent() {
   return (
     <>
       <p>Effective from: 28 September 2026</p>
-      <p>These Terms and Conditions apply to classes, courses and fitness sessions booked with SNB Hive Ltd, including but not limited to Zumba, Somatics, Strength &amp; Conditioning, Box Fit and Boxing.</p>
+      <p>These Terms and Conditions apply to classes, courses and fitness sessions booked with SNB Hive Ltd, including but not limited to Zumba, Somatics, Strength &amp; Conditioning, Box Fit and Reformer Pilates.</p>
       <p>By purchasing or booking a class, class pack, course or membership, you confirm that you have read, understood and agreed to these Terms and Conditions.</p>
       <section aria-labelledby="terms-section-1" className="flex flex-col gap-3">
         <h2 id="terms-section-1" className="ff-display text-xl font-semibold text-stone-800">1. About SNB Hive</h2>
         <p>SNB Hive Ltd is registered in England and Wales under Company Number 16533320.</p>
-        <p>Classes are primarily delivered at:</p>
-        <p>RØE Pilates &amp; Women’s Wellness Hub</p>
-        <p>6 Dispensary Lane</p>
-        <p>London</p>
-        <p>E8 1FT</p>
+        <p>Classes are delivered at different studios across Hackney Central. Reformer pilates is mainly at Roe studios.</p>
         <p>Contact: shams@snbhive.com</p>
         <p>Website: www.snbhive.com</p>
         <p>SNB Hive may also occasionally deliver classes at another venue. Any alternative venue will be clearly communicated before the relevant session.</p>
@@ -45,15 +41,15 @@ export default function TermsContent() {
         <p>Participants may cancel a booking through their SNB Hive online booking account.</p>
         <p>Where the booking system is unavailable, cancellation may be made by emailing shams@snbhive.com.</p>
         <p>The cancellation is treated as received when it is submitted through the booking system or received by SNB Hive by email.</p>
-        <h3 className="font-semibold text-stone-800">More than 24 hours before the class</h3>
-        <p>Where cancellation takes place at least 24 hours before the scheduled class start time:</p>
+        <h3 className="font-semibold text-stone-800">At least 12 hours before the class</h3>
+        <p>Where cancellation takes place at least 12 hours before the scheduled class start time:</p>
         <ul className="list-disc pl-5 space-y-2">
           <li>a class-pack or membership credit will be returned to the participant's account;</li>
           <li>a pay-as-you-go booking may be transferred to another eligible class or held as account credit; and</li>
           <li>the replacement credit must be used within its original validity period.</li>
         </ul>
-        <h3 className="font-semibold text-stone-800">Less than 24 hours before the class</h3>
-        <p>Where cancellation takes place less than 24 hours before the scheduled start time, the booking will be treated as a late cancellation.</p>
+        <h3 className="font-semibold text-stone-800">Less than 12 hours before the class</h3>
+        <p>Where cancellation takes place less than 12 hours before the scheduled start time, the booking will be treated as a late cancellation.</p>
         <p>The class will be charged in full.</p>
         <p>Any credit used to make the booking will be treated as used and will not be returned.</p>
         <p>No cash refund or replacement class will be provided for a late cancellation.</p>
